@@ -3,7 +3,6 @@ import API from "../api/axios";
 import { useNavigate } from "react-router-dom";
 
 function Signup() {
-
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -32,36 +31,59 @@ function Signup() {
   };
 
   return (
-    <div>
-      <h2>Signup</h2>
+    <div className="auth-container">
+      <div className="auth-card">
+        <h2 className="auth-title">Create Account</h2>
+        <p className="auth-subtitle">Join the EventHub community</p>
 
-      <input
-        name="username"
-        placeholder="Username"
-        onChange={handleChange}
-      />
+        <div className="form-group">
+          <label>Username</label>
+          <input
+            className="auth-input"
+            name="username"
+            placeholder="Choose a username"
+            onChange={handleChange}
+          />
+        </div>
 
-      <input
-        name="email"
-        placeholder="Email"
-        onChange={handleChange}
-      />
+        <div className="form-group">
+          <label>Email Address</label>
+          <input
+            className="auth-input"
+            name="email"
+            type="email"
+            placeholder="name@example.com"
+            onChange={handleChange}
+          />
+        </div>
 
-      <input
-        name="password"
-        type="password"
-        placeholder="Password"
-        onChange={handleChange}
-      />
+        <div className="form-group">
+          <label>Password</label>
+          <input
+            className="auth-input"
+            name="password"
+            type="password"
+            placeholder="••••••••"
+            onChange={handleChange}
+          />
+        </div>
 
-      <select name="role" onChange={handleChange}>
-        <option value="student">Student</option>
-        <option value="organizer">Organizer</option>
-      </select>
+        <div className="form-group">
+          <label>I am a...</label>
+          <select name="role" className="auth-input" onChange={handleChange}>
+            <option value="student">Student</option>
+            <option value="organiser">Organiser</option>
+          </select>
+        </div>
 
-      <button onClick={handleSignup}>
-        Signup
-      </button>
+        <button className="auth-submit-btn" onClick={handleSignup}>
+          Sign Up
+        </button>
+
+        <p className="auth-footer">
+          Already have an account? <a href="/login">Login</a>
+        </p>
+      </div>
     </div>
   );
 }
